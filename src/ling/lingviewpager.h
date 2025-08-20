@@ -1,0 +1,37 @@
+#pragma once
+
+#include <gtk/gtk.h>
+#include <lingoperate.h>
+
+G_BEGIN_DECLS
+
+#define LING_TYPE_VIEW_PAGER (ling_view_pager_get_type())
+    G_DECLARE_FINAL_TYPE(LingViewPager,ling_view_pager,LING,VIEW_PAGER,GtkBox)
+
+#define LING_TYPE_DOT_INDICATOR (ling_dot_indicator_get_type())
+    G_DECLARE_FINAL_TYPE(LingDotIndicator,ling_dot_indicator,LING,DOT_INDICATOR,GtkBox)
+
+
+GtkWidget * ling_view_pager_new(LingOpControler * controler);
+
+void ling_view_pager_add_page(LingViewPager * self,GtkWidget * page);
+
+void ling_view_pager_remove_page(LingViewPager * self,GtkWidget * page);
+
+void ling_view_pager_set_dot_indicator(LingViewPager * self,gboolean able);
+
+GtkWidget * ling_view_pager_get_page_by_pos(LingViewPager * self,uint pos);
+
+GtkWidget * ling_view_pager_get_page_now(LingViewPager * self);
+
+void ling_view_pager_show_page(LingViewPager * self,uint pos);
+
+void ling_view_pager_set_page_cycle(LingViewPager * self,gboolean able);
+
+gboolean ling_view_pager_next(LingViewPager * self);
+
+gboolean ling_view_pager_prev(LingViewPager * self);
+
+void ling_view_pager_page_move(LingViewPager * self,gdouble x);
+
+G_END_DECLS
