@@ -11,9 +11,17 @@ G_BEGIN_DECLS
 G_DECLARE_FINAL_TYPE(LingStatusBar,ling_status_bar,LING,STATUS_BAR,GtkBox)
 
 
-#define CENTER_MODE_NONE 0
-#define CENTER_MODE_NOTICE 1
-#define CENTER_MODE_CONTROL 2
+#define LING_TYPE_CENTER_HEAD (ling_center_head_get_type())
+G_DECLARE_FINAL_TYPE(LingCenterHead,ling_center_head,LING,CENTER_HEAD,GtkBox)
+
+void ling_center_head_append(LingCenterHead * self,GtkWidget * widget);
+
+void ling_center_head_box_append(LingCenterHead * self,GtkWidget * widget);
+
+GtkWidget * ling_center_head_new();
+
+#define SB_PAGE_NOTICE 1
+#define SB_PAGE_CONTROL 2
 
 #define CENTER_BLUR_PX 50
 
@@ -21,10 +29,10 @@ GtkWidget * ling_status_bar_new(share_info * info);
 
 void ling_status_bar_set_drop_degree(LingStatusBar *self,gdouble opacity);
 
-void ling_status_bar_set_center_mode(LingStatusBar * self,uint center_mode);
+void ling_status_bar_set_page(LingStatusBar * self,uint center_mode);
 
-gboolean drop_up_animation(gpointer data);
-gboolean drop_down_animation(gpointer data);
+gboolean drop_up_animation(gdouble velocity_x,gdouble velocity_y,gpointer data);
+gboolean drop_down_animation(gdouble velocity_x,gdouble velocity_y,gpointer data);
 void drop_down_finish(gpointer data);
 void drop_up_finish(gpointer data);
 

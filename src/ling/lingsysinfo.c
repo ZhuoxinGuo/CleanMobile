@@ -2,112 +2,180 @@
 #include <libnotify/notify.h>
 
 char * ling_sys_info_get_time_label(){
-  time_t curTime = time(NULL);
-  struct tm *Tm = localtime(&curTime);
-  char * str=malloc(10);
-  char hour[10];
-  char min[10];
-  if(Tm->tm_hour<10)sprintf(hour,"0%d",Tm->tm_hour);
-  else sprintf(hour,"%d",Tm->tm_hour);
-  if(Tm->tm_min<10)sprintf(min,"0%d",Tm->tm_min);
-  else sprintf(min,"%d",Tm->tm_min);
-  sprintf(str,"%s:%s",hour,min);
-  return str;
+    time_t curTime = time(NULL);
+    struct tm *Tm = localtime(&curTime);
+    char * str=malloc(10);
+    char hour[10];
+    char min[10];
+    if(Tm->tm_hour<10)sprintf(hour,"0%d",Tm->tm_hour);
+    else sprintf(hour,"%d",Tm->tm_hour);
+    if(Tm->tm_min<10)sprintf(min,"0%d",Tm->tm_min);
+    else sprintf(min,"%d",Tm->tm_min);
+    sprintf(str,"%s:%s",hour,min);
+    return str;
 }
 
 char * ling_sys_info_get_date_label(gboolean year,gboolean month,gboolean day,gboolean wday){
-  time_t curTime = time(NULL);
-  struct tm *Tm = localtime(&curTime);
-  char * str=malloc(100);
-  char yearc[10]="";
-  char monthc[10]="";
-  char dayc[10]="";
-  char wdayc[10]="";
-  if(year)sprintf(yearc,"%d年 ",Tm->tm_year+1900);
-  if(month)sprintf(monthc,"%d月",Tm->tm_mon+1);
-  if(day)sprintf(dayc,"%d日 ",Tm->tm_mday);
-  if(wday){
-    uint wd = Tm->tm_wday;
-    if(wd==0)sprintf(wdayc,"星期日");
-    if(wd==1)sprintf(wdayc,"星期一");
-    if(wd==2)sprintf(wdayc,"星期er");
-    if(wd==3)sprintf(wdayc,"星期三");
-    if(wd==4)sprintf(wdayc,"星期四");
-    if(wd==5)sprintf(wdayc,"星期五");
-    if(wd==6)sprintf(wdayc,"星期六");
-  }
-  sprintf(str,"%s%s%s%s",yearc,monthc,dayc,wdayc);
-  return str;
+    time_t curTime = time(NULL);
+    struct tm *Tm = localtime(&curTime);
+    char * str=malloc(100);
+    char yearc[10]="";
+    char monthc[10]="";
+    char dayc[10]="";
+    char wdayc[10]="";
+    if(year)sprintf(yearc,"%d年 ",Tm->tm_year+1900);
+    if(month)sprintf(monthc,"%d月",Tm->tm_mon+1);
+    if(day)sprintf(dayc,"%d日 ",Tm->tm_mday);
+    if(wday){
+        uint wd = Tm->tm_wday;
+        if(wd==0)sprintf(wdayc,"星期日");
+        if(wd==1)sprintf(wdayc,"星期一");
+        if(wd==2)sprintf(wdayc,"星期二");
+        if(wd==3)sprintf(wdayc,"星期三");
+        if(wd==4)sprintf(wdayc,"星期四");
+        if(wd==5)sprintf(wdayc,"星期五");
+        if(wd==6)sprintf(wdayc,"星期六");
+    }
+    sprintf(str,"%s%s%s%s",yearc,monthc,dayc,wdayc);
+    return str;
 }
 
 bool ling_sys_get_battery_capacity(uint * capacity){
-  FILE *fp;
-  //获取电量
-  fp = fopen("/sys/class/power_supply/BAT0/capacity", "r");
-  if (fp == NULL) {
-    perror("Error opening capacity file");
-    return 0;
-  }
-  fscanf(fp, "%d", capacity);
-  fclose(fp);
+    FILE *fp;
+    //获取电量
+    fp = fopen("/sys/class/power_supply/BAT0/capacity", "r");
+    if (fp == NULL) {
+        perror("Error opening capacity file");
+        return 0;
+    }
+    fscanf(fp, "%d", capacity);
+    fclose(fp);
 
-  //获取充电信息
-  fp = fopen("/sys/class/power_supply/BAT0/status", "r");
-  if (!fp) return -1;
+    //获取充电信息
+    fp = fopen("/sys/class/power_supply/BAT0/status", "r");
+    if (!fp) return -1;
 
-  char status[32];
-  fgets(status, sizeof(status), fp);
-  fclose(fp);
+    char status[32];
+    fgets(status, sizeof(status), fp);
+    fclose(fp);
 
-  bool is_charging;
-  if (strstr(status, "Charging")) is_charging = TRUE;
-  else if (strstr(status, "Not charging")) is_charging = TRUE;
-  else is_charging = FALSE;
+    bool is_charging;
+    if (strstr(status, "Charging")) is_charging = TRUE;
+    else if (strstr(status, "Not charging")) is_charging = TRUE;
+    else is_charging = FALSE;
 
-  return is_charging;
+    return is_charging;
 }
 
 uint ling_sys_info_get_wlan_quality(const char * interface){
-  int sockfd;
-  struct iwreq wrq;
-  struct iw_statistics stats;
+//    int sockfd;
+//    struct iwreq wrq;
+//    struct iw_statistics stats;
 
-  // 创建socket
-  if ((sockfd = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
-    perror("socket failed");
-    return 0;
-  }
+//    // 创建socket
+//    if ((sockfd = socket(AF_INET, SOCK_DGRAM, 0)) < 0) {
+//        perror("socket failed");
+//        return 0;
+//    }
 
-  // 设置接口名称
-  strncpy(wrq.ifr_name, interface, IFNAMSIZ);
-  wrq.u.data.pointer = (caddr_t) &stats;
-  wrq.u.data.length = sizeof(stats);
+//    // 设置接口名称
+//    strncpy(wrq.ifr_name, interface, IFNAMSIZ);
+//    wrq.u.data.pointer = (caddr_t) &stats;
+//    wrq.u.data.length = sizeof(stats);
 
-  // 使用ioctl获取质量指标
-  if (ioctl(sockfd, SIOCGIWSTATS, &wrq) < 0) {
-    perror("ioctl failed");
-    close(sockfd);
-    return 0;
-  }
+//    // 使用ioctl获取质量指标
+//    if (ioctl(sockfd, SIOCGIWSTATS, &wrq) < 0) {
+//        perror("ioctl failed");
+//        close(sockfd);
+//        return 0;
+//    }
 
-  // 关闭socket
-  close(sockfd);
+//    // 关闭socket
+//    close(sockfd);
 
-  // 注意，这里的qual.qual通常是0-70或0-93的数值，具体取决于驱动和配置。
-  return stats.qual.qual;
+//    // 注意，这里的qual.qual通常是0-70或0-93的数值，具体取决于驱动和配置。
+//    return stats.qual.qual;
+    return 66;
 }
 
-GList * ling_sys_info_get_notify(GList * info_list){
-
+int ling_sys_set_volume(int percent) {
+    char cmd[100];
+    sprintf(cmd,"pamixer --set-volume %d",percent);
+    system(cmd);
+    return 1;
 }
 
-void ling_sys_info_clear_notify(GList * info_list){
 
+int ling_sys_get_volume() {
+    FILE *fp;
+    char buffer[10];
+    int volume = 0;
+
+    // 执行pamixer命令获取音量
+    fp = popen("pamixer --get-volume", "r");
+    if (fp == NULL) {
+        perror("popen failed");
+        return -1;
+    }
+
+    // 读取命令输出
+    if (fgets(buffer, sizeof(buffer), fp) != NULL) {
+        volume = atoi(buffer);
+    }else return -1;
+
+    pclose(fp);
+    return volume;
 }
 
-void ling_sys_info_del_notify(){
-
+int ling_sys_set_brightness(int percent) {
+    char cmd[100];
+    sprintf(cmd,"brightnessctl set %d%%",percent);
+    system(cmd);
+    return 1;
 }
+
+int ling_sys_get_brightness() {
+    FILE *fp;
+    char buffer[10];
+    int brightness = 0;
+    int max = 0;
+
+    fp = popen("brightnessctl m", "r");
+    if (fp == NULL) {
+        perror("popen failed");
+        return -1;
+    }
+    if (fgets(buffer, sizeof(buffer), fp) != NULL) {
+        max = atoi(buffer);
+    }else return -1;
+    pclose(fp);
+
+    fp = popen("brightnessctl g", "r");
+    if (fp == NULL) {
+        perror("popen failed");
+        return -1;
+    }
+    if (fgets(buffer, sizeof(buffer), fp) != NULL) {
+        brightness = atoi(buffer);
+    }else return -1;
+
+    pclose(fp);
+    //if(brightness==0)return 0;
+    //g_print("\n\nas:%d %d %d\n\n",brightness*100/max,brightness,max);
+    return (brightness*100)/max;
+}
+
+//GList * ling_sys_info_get_notify(GList * info_list){
+//    return NULL;
+//}
+
+//void ling_sys_info_clear_notify(GList * info_list){
+
+//}
+
+//void ling_sys_info_del_notify(){
+
+//}
 
 
 // #include <libnotify/notify.h>

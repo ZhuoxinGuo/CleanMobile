@@ -22,7 +22,7 @@ enum ling_operate_state{
 #define    LING_OPERATE_BREAK_TO_FINISH        TRUE
 
 
-typedef gboolean  (*ANIMATION)(gpointer user_data);
+typedef gboolean  (*ANIMATION)(gdouble velocity_x,gdouble velocity_y,gpointer user_data);
 
 typedef gboolean  (*ISBREAKED)(gpointer user_data);
 
@@ -34,6 +34,9 @@ typedef struct LingOperate{
     GString * operate_name;
     uint state;
     GList * breaker;//(operate_name)
+
+    gdouble velocity_x;
+    gdouble velocity_y;
 
     ANIMATION animation;
     gpointer animation_data;
@@ -71,5 +74,8 @@ void ling_operate_run_isbreaked(LingOperate * op);
 gboolean ling_operate_start_operating(LingOperate * op);
 
 void ling_operate_set_change(LingOperate * op,const char * opname);
+
+void ling_operate_swipe_cb(GtkGestureSwipe* self,
+    gdouble velocity_x,gdouble velocity_y,gpointer user_data);
 
 #endif // LINGOPERATE_H

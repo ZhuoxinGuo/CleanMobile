@@ -24,13 +24,17 @@ GtkWidget * ling_view_pager_get_page_by_pos(LingViewPager * self,uint pos);
 
 GtkWidget * ling_view_pager_get_page_now(LingViewPager * self);
 
+uint ling_view_pager_get_page_num(LingViewPager * self);
+
+int ling_view_pager_get_pos(LingViewPager * self);
+
 void ling_view_pager_show_page(LingViewPager * self,uint pos);
 
 void ling_view_pager_set_page_cycle(LingViewPager * self,gboolean able);
 
-gboolean ling_view_pager_next(LingViewPager * self);
+gboolean ling_view_pager_next(LingViewPager * self,gboolean animate);
 
-gboolean ling_view_pager_prev(LingViewPager * self);
+gboolean ling_view_pager_prev(LingViewPager * self,gboolean animate);
 
 void ling_view_pager_page_move(LingViewPager * self,gdouble x);
 

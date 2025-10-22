@@ -47,7 +47,7 @@ typedef struct share_info{
 
     GtkWidget * drag_icon;
 
-    GtkWidget * drag_face;
+    //GtkWidget * drag_face;
 }share_info;
 
 
@@ -66,9 +66,9 @@ GtkWidget * ling_desktop_new(void);
 
 void ling_desktop_set_opacity(GtkWidget * body,GtkWidget * up,uint win_height);
 
-gboolean drawerup_animation(gpointer data);
+gboolean drawerup_animation(gdouble velocity_x,gdouble velocity_y,gpointer data);
 void drawerup_finish(gpointer data);
-gboolean drawerdown_animation(gpointer user_data);
+gboolean drawerdown_animation(gdouble velocity_x,gdouble velocity_y,gpointer user_data);
 void drawerdown_finish(gpointer data);
 
 void ling_desktop_set_wallpaper_blur(LingDesktop *self,uint px);
